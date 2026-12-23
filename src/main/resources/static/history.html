@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>InterviewPilot - History</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="history-page">
+
+    <!-- HEADER -->
+
+    <header class="history-header">
+
+        <h2>InterviewPilot</h2>
+
+        <button onclick="goDashboard()">
+            Dashboard
+        </button>
+
+    </header>
+
+
+    <!-- CONTENT -->
+
+    <main class="history-container">
+
+        <div class="history-card">
+
+            <h1>
+                📝 Interview History
+            </h1>
+
+            <p class="history-subtitle">
+                View your previous interview attempts
+                and performance.
+            </p>
+
+
+            <!-- HISTORY LIST -->
+
+            <div id="historyList">
+
+                <!-- JavaScript will add results here -->
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+/* =========================
+   LOAD HISTORY
+========================= */
+
+function loadHistory() {
+
+    const results =
+        JSON.parse(
+            localStorage.getItem("interviewResults")
+        ) || [];
+
+
+    const historyList =
+        document.getElementById("historyList");
+
+
+    /* No history */
+
+    if (results.length === 0) {
+
+        historyList.innerHTML = `
+        
+            <div class="no-history">
+
+                <h2>No Interviews Yet</h2>
+
+                <p>
+                    Complete an interview to see
+                    your history here.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    /* Display results */
+
+    results.forEach(function(result, index) {
+
+        const historyItem =
+            document.createElement("div");
+
+
+        historyItem.className =
+            "history-item";
+
+
+        historyItem.innerHTML = `
+
+            <div class="history-info">
+
+                <h2>
+                    ${result.type} Interview
+                </h2>
+
+                <p>
+                    📅 ${result.date}
+                </p>
+
+            </div>
+
+
+            <div class="history-stats">
+
+                <div>
+
+                    <strong>
+                        ${result.score.toFixed(1)}/10
+                    </strong>
+
+                    <span>
+                        Score
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        ${result.questions}
+                    </strong>
+
+                    <span>
+                        Questions
+                    </span>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        historyList.appendChild(historyItem);
+
+    });
+
+}
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+function goDashboard() {
+
+    window.location.href =
+        "dashboard.html";
+
+}
+
+
+/* =========================
+   LOAD HISTORY
+========================= */
+
+loadHistory();
+
+</script>
+
+</body>
+
+</html>

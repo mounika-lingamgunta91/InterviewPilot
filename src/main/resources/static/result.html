@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>InterviewPilot - Result</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="result-page">
+
+    <header class="result-header">
+
+        <h2>InterviewPilot</h2>
+
+        <button onclick="goDashboard()">
+            Dashboard
+        </button>
+
+    </header>
+
+
+    <main class="result-container">
+
+        <div class="final-result-card">
+
+            <h1>Interview Completed 🎉</h1>
+
+            <p class="result-subtitle"
+               id="interviewType">
+                Interview
+            </p>
+
+
+            <!-- SCORE -->
+
+            <div class="final-score">
+
+                <span id="finalScore">
+                    0/10
+                </span>
+
+                <p>Average Score</p>
+
+            </div>
+
+
+            <!-- STATS -->
+
+            <div class="result-stats">
+
+                <div class="result-stat">
+
+                    <h3 id="totalQuestions">
+                        3
+                    </h3>
+
+                    <p>Questions</p>
+
+                </div>
+
+
+                <div class="result-stat">
+
+                    <h3 id="answeredQuestions">
+                        3
+                    </h3>
+
+                    <p>Answered</p>
+
+                </div>
+
+
+                <div class="result-stat">
+
+                    <h3 id="performance">
+                        0%
+                    </h3>
+
+                    <p>Performance</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEEDBACK -->
+
+            <div class="final-feedback">
+
+                <h2>📌 Feedback</h2>
+
+                <p>
+                    You have completed the interview.
+                    Continue practicing technical questions
+                    to improve your interview performance.
+                </p>
+
+            </div>
+
+
+            <!-- IMPROVEMENT -->
+
+            <div class="final-feedback">
+
+                <h2>💡 Areas to Improve</h2>
+
+                <p>
+                    Focus on explaining concepts clearly,
+                    using real-world examples and improving
+                    technical communication.
+                </p>
+
+            </div>
+
+
+            <!-- BUTTON -->
+
+            <button class="result-button"
+                    onclick="startNewInterview()">
+
+                Start New Interview
+
+            </button>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+/* =========================
+   GET RESULT DATA
+========================= */
+
+const params =
+    new URLSearchParams(window.location.search);
+
+
+const type =
+    params.get("type") || "Interview";
+
+
+const score =
+    parseFloat(params.get("score")) || 0;
+
+
+/* =========================
+   DISPLAY INTERVIEW TYPE
+========================= */
+
+document.getElementById("interviewType")
+    .textContent =
+    type + " Interview";
+
+
+/* =========================
+   DISPLAY SCORE
+========================= */
+
+document.getElementById("finalScore")
+    .textContent =
+    score.toFixed(1) + "/10";
+
+
+/* =========================
+   PERFORMANCE
+========================= */
+
+const performance =
+    score * 10;
+
+
+document.getElementById("performance")
+    .textContent =
+    performance.toFixed(0) + "%";
+
+
+/* =========================
+   TOTAL QUESTIONS
+========================= */
+
+document.getElementById("totalQuestions")
+    .textContent = "3";
+
+
+document.getElementById("answeredQuestions")
+    .textContent = "3";
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+function goDashboard() {
+
+    window.location.href =
+        "dashboard.html";
+
+}
+
+
+/* =========================
+   NEW INTERVIEW
+========================= */
+
+function startNewInterview() {
+
+    window.location.href =
+        "dashboard.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

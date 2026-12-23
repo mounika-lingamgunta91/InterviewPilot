@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>InterviewPilot - Profile</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="profile-page">
+
+    <header class="profile-header">
+
+        <h2>InterviewPilot</h2>
+
+        <button onclick="goDashboard()">
+            Dashboard
+        </button>
+
+    </header>
+
+
+    <main class="profile-container">
+
+        <div class="profile-card">
+
+            <div class="profile-icon">
+                👤
+            </div>
+
+            <h1 id="profileName">
+                User
+            </h1>
+
+            <p class="profile-role">
+                InterviewPilot User
+            </p>
+
+
+            <div class="profile-info">
+
+                <div class="profile-item">
+
+                    <span>Name</span>
+
+                    <strong id="name">
+                        User
+                    </strong>
+
+                </div>
+
+
+                <div class="profile-item">
+
+                    <span>Email</span>
+
+                    <strong id="email">
+                        Not available
+                    </strong>
+
+                </div>
+
+
+                <div class="profile-item">
+
+                    <span>Interviews Completed</span>
+
+                    <strong id="interviews">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <button class="profile-button"
+                    onclick="goDashboard()">
+
+                Back to Dashboard
+
+            </button>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+/* =========================
+   LOAD PROFILE
+========================= */
+
+function loadProfile() {
+
+    const results =
+        JSON.parse(
+            localStorage.getItem("interviewResults")
+        ) || [];
+
+
+    document.getElementById("interviews")
+        .textContent =
+        results.length;
+
+
+    /*
+       Demo profile data.
+
+       Real user data will come
+       from Spring Boot + MySQL later.
+    */
+
+    const userName =
+        localStorage.getItem("userName")
+        || "User";
+
+
+    const userEmail =
+        localStorage.getItem("userEmail")
+        || "Not available";
+
+
+    document.getElementById("profileName")
+        .textContent =
+        userName;
+
+
+    document.getElementById("name")
+        .textContent =
+        userName;
+
+
+    document.getElementById("email")
+        .textContent =
+        userEmail;
+
+}
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+function goDashboard() {
+
+    window.location.href =
+        "dashboard.html";
+
+}
+
+
+/* =========================
+   LOAD
+========================= */
+
+loadProfile();
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>InterviewPilot - Interview</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="interview-page">
+
+    <!-- HEADER -->
+
+    <header class="interview-header">
+
+        <h2>InterviewPilot</h2>
+
+        <span id="interviewTitle">
+            Java Interview
+        </span>
+
+    </header>
+
+
+    <!-- INTERVIEW BOX -->
+
+    <main class="interview-container">
+
+        <div class="question-card">
+
+            <div class="question-top">
+
+                <span id="questionNumber">
+                    Question 1
+                </span>
+
+                <span id="technology">
+                    Java
+                </span>
+
+            </div>
+
+
+            <h1 id="question">
+                What is OOP in Java?
+            </h1>
+
+
+            <p class="question-info"
+               id="questionInfo">
+
+                Explain the concept of Object-Oriented
+                Programming and mention its main principles.
+
+            </p>
+
+
+            <textarea
+                id="answer"
+                placeholder="Type your answer here..."></textarea>
+
+
+            <div class="actions">
+
+                <button
+                    id="submitButton"
+                    onclick="submitAnswer()">
+
+                    Submit Answer
+
+                </button>
+
+
+                <button
+                    class="exit-btn"
+                    onclick="goDashboard()">
+
+                    Exit Interview
+
+                </button>
+
+            </div>
+
+
+            <!-- EVALUATION RESULT -->
+
+            <div id="result"
+                 class="result-card"
+                 style="display:none;">
+
+                <h2>Interview Evaluation</h2>
+
+
+                <div class="score">
+
+                    <span id="score">
+                        0/10
+                    </span>
+
+                </div>
+
+
+                <div class="result-section">
+
+                    <h3>✅ Feedback</h3>
+
+                    <p id="feedback"></p>
+
+                </div>
+
+
+                <div class="result-section">
+
+                    <h3>💡 Improvement</h3>
+
+                    <p id="improvement"></p>
+
+                </div>
+
+
+                <!-- NEXT BUTTON -->
+
+                <button
+                    id="nextButton"
+                    class="button"
+                    onclick="nextQuestion()">
+
+                    Next Question
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+/* =========================
+   GET INTERVIEW TYPE
+========================= */
+
+const params =
+    new URLSearchParams(window.location.search);
+
+const type =
+    params.get("type") || "Java";
+
+
+/* =========================
+   QUESTIONS
+========================= */
+
+const interviewData = {
+
+    "Java": [
+
+        {
+            question: "What is OOP in Java?",
+
+            info:
+            "Explain Object-Oriented Programming and mention its main principles.",
+
+            requiredKeywords: [
+    "object oriented programming",
+    "class",
+    "object",
+    "inheritance",
+    "polymorphism",
+    "abstraction",
+    "encapsulation"
+]
+        },
+
+
+        {
+            question: "What is inheritance in Java?",
+
+            info:
+            "Explain inheritance and how it helps in code reusability.",
+         requiredKeywords: [
+    "inheritance",
+    "parent class",
+    "child class",
+    "superclass",
+    "subclass",
+    "code reusability",
+    "extends"
+]
+        },
+
+
+        {
+            question:
+            "What is the difference between == and equals() in Java?",
+
+            info:
+            "Explain the difference with a simple example.",
+
+            requiredKeywords: [
+                "==",
+                "equals",
+                "reference",
+                "content",
+                "object",
+                "value"
+            ]
+        }
+
+    ],
+
+
+    "SQL": [
+
+        {
+            question:
+            "What is a Primary Key in SQL?",
+
+            info:
+            "Explain what a Primary Key is and why it is used.",
+
+            requiredKeywords: [
+                "primary key",
+                "unique",
+                "identify",
+                "row",
+                "null",
+                "table"
+            ]
+        },
+
+
+        {
+            question:
+            "What is a JOIN in SQL?",
+
+            info:
+            "Explain why JOIN is used and mention common types of JOINs.",
+
+            requiredKeywords: [
+                "join",
+                "tables",
+                "combine",
+                "inner join",
+                "left join",
+                "right join",
+                "full join"
+            ]
+        },
+
+
+        {
+            question:
+            "What is the difference between DELETE and TRUNCATE?",
+
+            info:
+            "Explain the difference between DELETE and TRUNCATE.",
+
+            requiredKeywords: [
+                "delete",
+                "truncate",
+                "rows",
+                "where",
+                "rollback",
+                "table"
+            ]
+        }
+
+    ],
+
+
+    "Web Development": [
+
+        {
+            question:
+            "What is HTML?",
+
+            info:
+            "Explain the purpose of HTML in web development.",
+
+            requiredKeywords: [
+                "html",
+                "hypertext markup language",
+                "structure",
+                "web page",
+                "elements",
+                "tags"
+            ]
+        },
+
+
+        {
+            question:
+            "What is CSS?",
+
+            info:
+            "Explain the purpose of CSS and how it is used with HTML.",
+
+            requiredKeywords: [
+                "css",
+                "cascading style sheets",
+                "style",
+                "design",
+                "html",
+                "layout"
+            ]
+        },
+
+
+        {
+            question:
+            "What is JavaScript?",
+
+            info:
+            "Explain the role of JavaScript in web development.",
+
+            requiredKeywords: [
+                "javascript",
+                "programming language",
+                "web page",
+                "interactive",
+                "dynamic",
+                "browser"
+            ]
+        }
+
+    ],
+
+
+    "HR": [
+
+        {
+            question:
+            "Tell me about yourself.",
+
+            info:
+            "Introduce yourself briefly, including your education, skills and career goals.",
+
+            requiredKeywords: [
+                "education",
+                "b.tech",
+                "skills",
+                "java",
+                "sql",
+                "web development",
+                "career"
+            ]
+        },
+
+
+        {
+            question:
+            "What are your strengths?",
+
+            info:
+            "Explain your main strengths with a suitable example.",
+
+            requiredKeywords: [
+                "quick learner",
+                "hardworking",
+                "communication",
+                "team",
+                "problem solving",
+                "adapt"
+            ]
+        },
+
+
+        {
+            question:
+            "Why should we hire you?",
+
+            info:
+            "Explain what skills and qualities you can bring to the company.",
+
+            requiredKeywords: [
+                "skills",
+                "java",
+                "sql",
+                "web development",
+                "quick learner",
+                "hardworking",
+                "contribute"
+            ]
+        }
+
+    ]
+
+};
+
+
+/* =========================
+   CURRENT QUESTIONS
+========================= */
+
+const questions =
+    interviewData[type] ||
+    interviewData["Java"];
+
+
+let currentQuestion = 0;
+
+
+/* =========================
+   TOTAL SCORE
+========================= */
+
+let totalScore = 0;
+
+
+/* =========================
+   ANSWER SUBMITTED STATUS
+========================= */
+
+let answerSubmitted = false;
+
+
+/* =========================
+   DISPLAY QUESTION
+========================= */
+
+function displayQuestion() {
+
+    const question =
+        questions[currentQuestion];
+
+
+    document.getElementById("questionNumber")
+        .textContent =
+        "Question " + (currentQuestion + 1);
+
+
+    document.getElementById("technology")
+        .textContent =
+        type;
+
+
+    document.getElementById("question")
+        .textContent =
+        question.question;
+
+
+    document.getElementById("questionInfo")
+        .textContent =
+        question.info;
+
+
+    document.getElementById("answer")
+        .value = "";
+
+
+    document.getElementById("result")
+        .style.display =
+        "none";
+
+
+    /* Reset submit status */
+
+    answerSubmitted = false;
+
+
+    /* Enable submit button */
+
+    document.getElementById("submitButton")
+        .disabled = false;
+
+
+    document.getElementById("submitButton")
+        .textContent =
+        "Submit Answer";
+
+
+    /* Reset next button */
+
+    document.getElementById("nextButton")
+        .textContent =
+        "Next Question";
+
+}
+
+
+/* =========================
+   INTERVIEW TITLE
+========================= */
+
+document.getElementById("interviewTitle")
+    .textContent =
+    type + " Interview";
+
+
+/* =========================
+   SUBMIT ANSWER
+========================= */
+
+function submitAnswer() {
+
+    /* Prevent duplicate submission */
+
+    if (answerSubmitted) {
+
+        return;
+
+    }
+
+
+    /* Get answer */
+
+    const answer =
+        document.getElementById("answer").value;
+
+
+    /* Empty answer */
+
+    if (answer.trim() === "") {
+
+        alert("Please enter your answer.");
+
+        return;
+
+    }
+
+
+    /* Mark answer as submitted */
+
+    answerSubmitted = true;
+
+
+    /* =========================
+       ANSWER QUALITY EVALUATION
+    ========================= */
+
+    const currentQuestionData =
+        questions[currentQuestion];
+
+
+    const requiredKeywords =
+    currentQuestionData.requiredKeywords || [];
+
+    const lowerAnswer =
+        answer.toLowerCase().trim();
+
+
+    /* =========================
+       COUNT MATCHED KEYWORDS
+    ========================= */
+
+    let matchedKeywords = 0;
+
+requiredKeywords.forEach(function(keyword) {
+
+    if (lowerAnswer.includes(keyword.toLowerCase())) {
+
+        matchedKeywords++;
+
+    }
+
+});
+
+
+    /* =========================
+       COUNT WORDS
+    ========================= */
+
+    const wordCount =
+        lowerAnswer.split(/\s+/).length;
+
+
+    /* =========================
+       CALCULATE SCORE
+    ========================= */
+
+    let score = 0;
+
+
+    /*
+       Very short answer
+       Example:
+       "class"
+       "yes"
+       "no"
+    */
+
+    if (wordCount <= 2) {
+
+        score = 0;
+
+    }
+
+
+    /*
+       Answer contains keywords
+    */
+
+    else if (requiredKeywords.length > 0) {
+
+        /*
+           Keywords = maximum 8 marks
+        */
+
+        score =
+            (matchedKeywords / requiredKeywords.length) * 8;
+
+
+        /*
+           Explanation = 1 extra mark
+        */
+
+        if (wordCount >= 15) {
+
+            score =
+                score + 1;
+
+        }
+
+
+        /*
+           Detailed explanation = 1 extra mark
+        */
+
+        if (wordCount >= 30) {
+
+            score =
+                score + 1;
+
+        }
+
+    }
+
+
+    /*
+       Maximum score = 10
+    */
+
+    if (score > 10) {
+
+        score = 10;
+
+    }
+
+
+    /*
+       Round to one decimal
+    */
+
+    score =
+        Math.round(score * 10) / 10;
+
+
+    /* =========================
+       ADD TO TOTAL SCORE
+    ========================= */
+
+    totalScore =
+        totalScore + score;
+
+
+    /* =========================
+   FEEDBACK
+========================= */
+
+let feedback = "";
+let improvement = "";
+
+
+if (score === 0) {
+
+    feedback =
+        "Your answer is not relevant to the question.";
+
+    improvement =
+        "Review the concept and include relevant technical points.";
+
+}
+else if (score <= 3) {
+
+    feedback =
+        "Your answer contains very limited information.";
+
+    improvement =
+        "Add more important points and explain the concept clearly.";
+
+}
+else if (score <= 6) {
+
+    feedback =
+        "Your answer covers some important points.";
+
+    improvement =
+        "Add more key points and a simple example.";
+
+}
+else if (score <= 8) {
+
+    feedback =
+        "Good answer. You covered most of the important points.";
+
+    improvement =
+        "Add more details and a real-world example.";
+
+}
+else {
+
+    feedback =
+        "Excellent answer. You covered the important points clearly.";
+
+    improvement =
+        "Keep practicing and focus on clear interview communication.";
+
+}
+
+    /* =========================
+       DISPLAY SCORE
+    ========================= */
+
+    document.getElementById("score")
+        .textContent =
+        score + "/10";
+
+
+    document.getElementById("feedback")
+        .textContent =
+        feedback;
+
+
+    document.getElementById("improvement")
+        .textContent =
+        improvement;
+
+
+    /* Show result */
+
+    document.getElementById("result")
+        .style.display =
+        "block";
+
+
+    /* Disable submit */
+
+    document.getElementById("submitButton")
+        .disabled = true;
+
+
+    document.getElementById("submitButton")
+        .textContent =
+        "Answer Submitted";
+
+
+    /* =========================
+       LAST QUESTION
+    ========================= */
+
+    if (currentQuestion === questions.length - 1) {
+
+        document.getElementById("nextButton")
+            .textContent =
+            "Finish Interview";
+
+    }
+
+}
+
+
+/* =========================
+   NEXT QUESTION
+========================= */
+
+function nextQuestion() {
+
+    /* Don't continue without submitting */
+
+    if (!answerSubmitted) {
+
+        alert("Please submit your answer first.");
+
+        return;
+
+    }
+
+
+    /* Next question */
+
+    if (currentQuestion <
+        questions.length - 1) {
+
+        currentQuestion++;
+
+        displayQuestion();
+
+    }
+
+
+    /* Finish interview */
+
+    else {
+
+        /* Calculate average */
+
+        const averageScore =
+            totalScore / questions.length;
+
+
+        /* =========================
+           SAVE INTERVIEW RESULT
+        ========================= */
+
+        const interviewResult = {
+
+            type: type,
+
+            score: averageScore,
+
+            questions: questions.length,
+
+            answered: questions.length,
+
+            date: new Date().toLocaleDateString()
+
+        };
+
+
+        /* Get previous results */
+
+        let results =
+            JSON.parse(
+                localStorage.getItem("interviewResults")
+            ) || [];
+
+
+        /* Add current result */
+
+        results.push(interviewResult);
+
+
+        /* Save results */
+
+        localStorage.setItem(
+            "interviewResults",
+            JSON.stringify(results)
+        );
+
+
+        /* =========================
+           OPEN RESULT PAGE
+        ========================= */
+
+        window.location.href =
+            "result.html?type=" +
+            encodeURIComponent(type) +
+            "&score=" +
+            averageScore;
+
+    }
+
+}
+
+
+/* =========================
+   EXIT INTERVIEW
+========================= */
+
+function goDashboard() {
+
+    window.location.href =
+        "dashboard.html";
+
+}
+
+
+/* =========================
+   LOAD FIRST QUESTION
+========================= */
+
+displayQuestion();
+
+</script>
+
+</body>
+
+</html>

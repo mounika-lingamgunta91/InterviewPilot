@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>InterviewPilot Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2>InterviewPilot</h2>
+
+        <nav>
+
+            <a href="#">🏠 Dashboard</a>
+
+            <a href="#">🎯 Interviews</a>
+
+            <a href="progress.html">📊 My Progress</a>
+
+            <a href="history.html">📝 History</a>
+
+            <a href="profile.html">👤 Profile</a>
+
+        </nav>
+
+        <button onclick="logout()">
+            Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header>
+
+            <h1>
+                Welcome to InterviewPilot 👋
+            </h1>
+
+            <p>
+                Practice smarter. Improve your interview skills.
+            </p>
+
+        </header>
+
+
+        <!-- STATS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <h3 id="interviewCount">
+                    0
+                </h3>
+
+                <p>
+                    Interviews
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3 id="questionCount">
+                    0
+                </h3>
+
+                <p>
+                    Questions Answered
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <h3 id="averageScore">
+                    0%
+                </h3>
+
+                <p>
+                    Average Score
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTERVIEW OPTIONS -->
+
+        <section class="interviews">
+
+            <h2>
+                Start an Interview
+            </h2>
+
+
+            <div class="interview-cards">
+
+
+                <!-- JAVA -->
+
+                <div class="interview-card">
+
+                    <h3>
+                        ☕ Java Interview
+                    </h3>
+
+                    <p>
+                        Practice Java programming,
+                        OOP, Collections and more.
+                    </p>
+
+                    <button onclick="startInterview('Java')">
+                        Start Interview
+                    </button>
+
+                </div>
+
+
+                <!-- SQL -->
+
+                <div class="interview-card">
+
+                    <h3>
+                        🗄️ SQL Interview
+                    </h3>
+
+                    <p>
+                        Practice SQL queries,
+                        joins and database concepts.
+                    </p>
+
+                    <button onclick="startInterview('SQL')">
+                        Start Interview
+                    </button>
+
+                </div>
+
+
+                <!-- WEB DEVELOPMENT -->
+
+                <div class="interview-card">
+
+                    <h3>
+                        🌐 Web Development
+                    </h3>
+
+                    <p>
+                        Practice HTML, CSS,
+                        JavaScript and web concepts.
+                    </p>
+
+                    <button onclick="startInterview('Web Development')">
+                        Start Interview
+                    </button>
+
+                </div>
+
+
+                <!-- HR -->
+
+                <div class="interview-card">
+
+                    <h3>
+                        💼 HR Interview
+                    </h3>
+
+                    <p>
+                        Practice common HR
+                        interview questions.
+                    </p>
+
+                    <button onclick="startInterview('HR')">
+                        Start Interview
+                    </button>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+/* =========================
+   LOAD INTERVIEW RESULTS
+========================= */
+
+function loadDashboardStats() {
+
+    const results =
+        JSON.parse(
+            localStorage.getItem("interviewResults")
+        ) || [];
+
+
+    /* Total Interviews */
+
+    const totalInterviews =
+        results.length;
+
+
+    document.getElementById("interviewCount")
+        .textContent =
+        totalInterviews;
+
+
+    /* Total Questions */
+
+    let totalQuestions = 0;
+
+    results.forEach(function(result) {
+
+        totalQuestions =
+            totalQuestions + result.answered;
+
+    });
+
+
+    document.getElementById("questionCount")
+        .textContent =
+        totalQuestions;
+
+
+    /* Average Score */
+
+    let totalScore = 0;
+
+    results.forEach(function(result) {
+
+        totalScore =
+            totalScore + result.score;
+
+    });
+
+
+    let averageScore = 0;
+
+
+    if (results.length > 0) {
+
+        averageScore =
+            totalScore / results.length;
+
+    }
+
+
+    document.getElementById("averageScore")
+        .textContent =
+        Math.round(averageScore * 10) + "%";
+
+}
+
+
+/* =========================
+   START INTERVIEW
+========================= */
+
+function startInterview(type) {
+
+    window.location.href =
+        "interview.html?type=" +
+        encodeURIComponent(type);
+
+}
+
+
+/* =========================
+   LOGOUT
+========================= */
+
+function logout() {
+
+    window.location.href =
+        "index.html";
+
+}
+
+
+/* =========================
+   LOAD DATA
+========================= */
+
+loadDashboardStats();
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>InterviewPilot - My Progress</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="progress-page">
+
+    <header class="progress-header">
+
+        <h2>InterviewPilot</h2>
+
+        <button onclick="goDashboard()">
+            Dashboard
+        </button>
+
+    </header>
+
+
+    <main class="progress-container">
+
+        <div class="progress-card">
+
+            <h1>📊 My Progress</h1>
+
+            <p class="progress-subtitle">
+                Track your interview practice and performance.
+            </p>
+
+
+            <!-- STATS -->
+
+            <div class="progress-stats">
+
+                <div class="progress-stat">
+
+                    <h3 id="totalInterviews">
+                        0
+                    </h3>
+
+                    <p>Interviews</p>
+
+                </div>
+
+
+                <div class="progress-stat">
+
+                    <h3 id="totalQuestions">
+                        0
+                    </h3>
+
+                    <p>Questions</p>
+
+                </div>
+
+
+                <div class="progress-stat">
+
+                    <h3 id="averageScore">
+                        0%
+                    </h3>
+
+                    <p>Average Score</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- TECHNOLOGY -->
+
+            <h2 class="section-title">
+                Performance by Technology
+            </h2>
+
+
+            <div id="technologyProgress">
+
+                <!-- JavaScript will add data here -->
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+/* =========================
+   LOAD PROGRESS
+========================= */
+
+function loadProgress() {
+
+
+    /* Get saved interview results */
+
+    const results =
+        JSON.parse(
+            localStorage.getItem("interviewResults")
+        ) || [];
+
+
+    /* Total Interviews */
+
+    document.getElementById("totalInterviews")
+        .textContent =
+        results.length;
+
+
+    /* =========================
+       TOTAL QUESTIONS
+    ========================= */
+
+    let totalQuestions = 0;
+
+    results.forEach(function(result) {
+
+        totalQuestions =
+            totalQuestions +
+            (result.answered || 0);
+
+    });
+
+
+    document.getElementById("totalQuestions")
+        .textContent =
+        totalQuestions;
+
+
+    /* =========================
+       AVERAGE SCORE
+       Score is 0 - 10
+    ========================= */
+
+    let totalScore = 0;
+
+
+    results.forEach(function(result) {
+
+        totalScore =
+            totalScore +
+            (parseFloat(result.score) || 0);
+
+    });
+
+
+    let averageScore = 0;
+
+
+    if (results.length > 0) {
+
+        averageScore =
+            totalScore / results.length;
+
+    }
+
+
+    /* Convert 0-10 score to percentage */
+
+    const averagePercentage =
+        averageScore * 10;
+
+
+    document.getElementById("averageScore")
+        .textContent =
+        Math.round(averagePercentage) + "%";
+
+
+    /* =========================
+       TECHNOLOGY DATA
+    ========================= */
+
+    const technologyData = {};
+
+
+    results.forEach(function(result) {
+
+
+        if (!technologyData[result.type]) {
+
+            technologyData[result.type] = {
+
+                count: 0,
+
+                totalScore: 0
+
+            };
+
+        }
+
+
+        technologyData[result.type].count++;
+
+
+        technologyData[result.type].totalScore +=
+            parseFloat(result.score) || 0;
+
+    });
+
+
+    /* =========================
+       TECHNOLOGY CONTAINER
+    ========================= */
+
+    const container =
+        document.getElementById(
+            "technologyProgress"
+        );
+
+
+    container.innerHTML = "";
+
+
+    /* No results */
+
+    if (results.length === 0) {
+
+        container.innerHTML = `
+
+            <div class="no-progress">
+
+                <h2>No Progress Yet</h2>
+
+                <p>
+                    Complete an interview to
+                    start tracking your progress.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    /* =========================
+       DISPLAY TECHNOLOGY DATA
+    ========================= */
+
+    Object.keys(technologyData)
+        .forEach(function(type) {
+
+
+            const data =
+                technologyData[type];
+
+
+            /* Average score out of 10 */
+
+            const averageScore =
+                data.totalScore /
+                data.count;
+
+
+            /* Convert to percentage */
+
+            const percentage =
+                Math.round(
+                    averageScore * 10
+                );
+
+
+            /* Create technology block */
+
+            const item =
+                document.createElement("div");
+
+
+            item.className =
+                "technology-progress";
+
+
+            item.innerHTML = `
+
+                <div class="technology-header">
+
+                    <h3>
+                        ${type}
+                    </h3>
+
+                    <span>
+                        ${percentage}%
+                    </span>
+
+                </div>
+
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress-fill"
+                        style="width:${percentage}%">
+                    </div>
+
+                </div>
+
+
+                <p>
+                    ${data.count}
+                    interview(s) completed
+                </p>
+
+            `;
+
+
+            container.appendChild(item);
+
+        });
+
+}
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+function goDashboard() {
+
+    window.location.href =
+        "dashboard.html";
+
+}
+
+
+/* =========================
+   LOAD PAGE
+========================= */
+
+loadProgress();
+
+</script>
+
+</body>
+
+</html>
